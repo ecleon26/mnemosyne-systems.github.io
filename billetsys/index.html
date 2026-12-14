@@ -107,7 +107,7 @@
                 <span class="feature-dash"></span>
                 <div>
                   <h4>Scoped and secure</h4>
-                  <p>Role-based authorization, session handling, captcha-protected flows, and TLS 1.3 throughout.</p>
+                  <p>Keycloak sign-in, role-based authorization, captcha-protected flows, and TLS 1.3 throughout.</p>
                 </div>
               </div>
             </a>
@@ -212,7 +212,7 @@
           <span class="stat-label">Open-source license</span>
         </div>
         <div class="stat-cell">
-          <span class="stat-number">0.3</span>
+          <span class="stat-number">0.4</span>
           <span class="stat-label">Latest release</span>
         </div>
       </div>
@@ -243,17 +243,17 @@
       </div>
       <div class="release-card">
         <div class="release-head">
-          <span class="release-ver">billetsys 0.3.0</span>
+          <span class="release-ver">billetsys 0.4.0</span>
           <span class="release-badge">Latest</span>
           <span class="release-date">Support ticket system</span>
         </div>
         <ul class="release-list">
-          <li><strong>Role badges</strong> — Each role is distinguished by a customizable icon and color.</li>
-          <li><strong>Ticket &amp; article references</strong> — Cross-reference and mention across records.</li>
-          <li><strong>CSV import</strong> — Bulk-onboard tickets from external helpdesks.</li>
-          <li><strong>Markdown editor</strong> — Rich content for messages and articles.</li>
-          <li><strong>Email integration</strong> — Incoming endpoint and mailbox polling.</li>
-          <li><strong>TLS 1.3</strong> — Secure transport throughout.</li>
+          <li><strong>Keycloak sign-in</strong> — JWT-based sign-in through Keycloak.</li>
+          <li><strong>Advanced ticket search</strong> — Role-scoped search across tickets.</li>
+          <li><strong>Custom fields &amp; grouping</strong> — Shape tickets to your process and group related cases.</li>
+          <li><strong>CSV export &amp; Bugzilla import</strong> — Move tickets in and out with ease.</li>
+          <li><strong>User availability</strong> — Out-of-office periods and active/inactive users.</li>
+          <li><strong>More reports</strong> — Pickup time and min/max response and resolution times.</li>
         </ul>
       </div>
       <a href="releases.html" class="release-all">See all releases →</a>
@@ -275,14 +275,12 @@
             <div><span class="c-a">$</span> <span class="c-w">git clone https://github.com/mnemosyne-systems/billetsys.git</span></div>
             <div><span class="c-a">$</span> <span class="c-w">cd billetsys</span></div>
             <div>&nbsp;</div>
-            <div><span class="c-d"># start CAP + Valkey support services</span></div>
-            <div><span class="c-a">$</span> <span class="c-w">make platform</span></div>
-            <div><span class="c-t">starting docker-compose ...</span></div>
+            <div><span class="c-a">$</span> <span class="c-w">cp .env.example .env</span></div>
             <div>&nbsp;</div>
-            <div><span class="c-d"># run in dev mode</span></div>
-            <div><span class="c-a">$</span> <span class="c-w">mvn clean quarkus:dev</span></div>
-            <div><span class="c-t">listening on http://localhost:8080</span></div>
-            <div><span class="c-t">           https://localhost:8443</span></div>
+            <div><span class="c-d"># PostgreSQL, Keycloak, CAP + Valkey, then billetsys</span></div>
+            <div><span class="c-a">$</span> <span class="c-w">make full</span></div>
+            <div><span class="c-t">billetsys  http://localhost:5173</span></div>
+            <div><span class="c-t">keycloak   http://localhost:8180</span></div>
           </div>
         </div>
         <div>
@@ -297,7 +295,7 @@
               <div class="feature-item"><span class="feature-dash"></span><div><h4>Quarkus on Java 25</h4><p>Fast, container-friendly backend with schema updates and bootstrap data on startup.</p></div></div>
             </a>
             <a href="doc/building.html">
-              <div class="feature-item"><span class="feature-dash"></span><div><h4>One <code>make</code> to run</h4><p>Maven + Make build, Quarkus dev mode, and Docker/Podman Compose for support services.</p></div></div>
+              <div class="feature-item"><span class="feature-dash"></span><div><h4>One <code>make</code> to run</h4><p><code>make full</code> starts PostgreSQL, Keycloak and support services with Docker/Podman Compose, then runs billetsys.</p></div></div>
             </a>
             <a href="doc/getting-started.html">
               <div class="feature-item"><span class="feature-dash"></span><div><h4>Seeded for testing</h4><p>Development users for every role let you explore each perspective immediately.</p></div></div>

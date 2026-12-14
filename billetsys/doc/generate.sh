@@ -14,7 +14,7 @@ HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$HERE"
 
 REPO="mnemosyne-systems/billetsys"
-BRANCH="main"
+BRANCH="${BRANCH:-main}"   # override with BRANCH=<tag> to build a release
 MANUAL="doc/manual/en"
 
 command -v pandoc >/dev/null 2>&1 || { echo "error: pandoc is required" >&2; exit 1; }
@@ -50,9 +50,11 @@ entitlements|18-entitlements|Entitlements
 levels|19-levels|Levels
 versions|20-versions|Versions
 profile|21-profile|Profile
+availability|26-availability|Availability
 security|22-security|Security
 password-reset|25-password-reset|Password Reset
 architecture|72-architecture|Architecture
+events|74-events|Events
 building|73-building|Building
 "
 

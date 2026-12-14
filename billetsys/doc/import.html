@@ -92,6 +92,7 @@
       <div class="sidebar-section-title">Account &amp; Security</div>
       <ul>
         <li><a href="profile.html">Profile</a></li>
+        <li><a href="availability.html">Availability</a></li>
         <li><a href="security.html">Security</a></li>
         <li><a href="password-reset.html">Password Reset</a></li>
       </ul>
@@ -100,6 +101,7 @@
       <div class="sidebar-section-title">Development</div>
       <ul>
         <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="events.html">Events</a></li>
         <li><a href="building.html">Building</a></li>
       </ul>
     </div>
@@ -126,6 +128,18 @@
       <li><a href="#scope-of-the-first-version"
       id="toc-scope-of-the-first-version">Scope of the first
       version</a></li>
+      <li><a href="#bugzilla" id="toc-bugzilla">Bugzilla</a>
+      <ul>
+      <li><a href="#export" id="toc-export">Export</a></li>
+      <li><a href="#import" id="toc-import">Import</a></li>
+      <li><a href="#field-mapping" id="toc-field-mapping">Field
+      mapping</a></li>
+      <li><a href="#status" id="toc-status">Status</a></li>
+      <li><a href="#initial-message" id="toc-initial-message">Initial
+      message</a></li>
+      <li><a href="#limitations"
+      id="toc-limitations">Limitations</a></li>
+      </ul></li>
       <li><a href="#future-adapters" id="toc-future-adapters">Future
       adapters</a></li>
       </ul></li>
@@ -137,10 +151,10 @@
 <h1 id="ticket-import">Ticket Import</h1>
 <p>Billetsys includes a ticket import flow for bringing tickets into the
 system from external sources.</p>
-<p>The first implementation focuses on CSV import. The import framework
-is designed so that additional adapters can be added later for systems
-such as Jira and Bugzilla without changing the core ticket creation
-workflow.</p>
+<p>The first implementation focuses on CSV import, and Bugzilla CSV
+exports are also supported. The import framework is designed so that
+additional adapters can be added later for systems such as Jira without
+changing the core ticket creation workflow.</p>
 <h2 id="purpose">Purpose</h2>
 <p>Ticket import is intended for migration and bulk onboarding
 scenarios.</p>
@@ -271,12 +285,180 @@ migration-focused.</p>
 <li>Live API connections to Jira or Bugzilla</li>
 <li>Credentials or background sync jobs</li>
 </ul>
+<h2 id="bugzilla">Bugzilla</h2>
+<p>Tickets can be imported from a Bugzilla CSV export.</p>
+<h3 id="export">Export</h3>
+<p>Bugzilla exports CSV from a bug search through
+<code>buglist.cgi?ctype=csv</code>. The CSV button on the results page
+adds <code>&amp;human=1</code> to the link, which replaces the field
+names in the header with labels such as “Bug ID” and “Summary”. Copy the
+link address of the CSV button, remove <code>&amp;human=1</code>, and
+open that URL, so the header contains the field names. A file whose
+header contains labels was exported with <code>human=1</code> and cannot
+be imported. The file must use commas as the separator. This was checked
+with Bugzilla 5.0 and 5.2.</p>
+<p>The default header is:</p>
+<pre><code>bug_id,&quot;product&quot;,&quot;component&quot;,&quot;assigned_to&quot;,&quot;bug_status&quot;,&quot;resolution&quot;,&quot;short_desc&quot;,&quot;changeddate&quot;</code></pre>
+<p>Extra columns can be requested with the <code>columnlist</code>
+parameter. Add <code>opendate</code> to preserve the creation date, and
+<code>bug_severity</code> to import enhancements as
+<code>Feature</code>. <code>columnlist</code> replaces the default
+columns instead of adding to them. Any default column that is not listed
+is dropped, including <code>short_desc</code>, so the full list must be
+given:</p>
+<pre><code>buglist.cgi?ctype=csv&amp;columnlist=bug_id,product,component,assigned_to,bug_status,resolution,short_desc,opendate,bug_severity,changeddate</code></pre>
+<p>Unknown column names are silently ignored, so
+<code>creation_ts</code> has no effect.</p>
+<pre><code>bug_id,&quot;product&quot;,&quot;component&quot;,&quot;assigned_to&quot;,&quot;bug_status&quot;,&quot;resolution&quot;,&quot;short_desc&quot;,&quot;opendate&quot;,&quot;changeddate&quot;
+101,&quot;Database&quot;,&quot;Replication&quot;,&quot;dev@example.com&quot;,&quot;CONFIRMED&quot;,&quot; ---&quot;,&quot;Replica lags after restart&quot;,&quot;2026-03-02 09:14:00&quot;,&quot;2026-03-05 16:20:11&quot;</code></pre>
+<p>There is one row per bug. An unresolved bug has <code>---</code> as
+its resolution. Bugzilla adds a leading space to any value that starts
+with <code>-</code>, <code>=</code>, <code>+</code> or <code>@</code>,
+so the resolution appears as <code>---</code>. Values are trimmed on
+import.</p>
+<h3 id="import">Import</h3>
+<p>On the import page, select Bugzilla, choose the company and the
+entitlement, enter the time zone of the export (default UTC), and upload
+the file. The Bugzilla base URL is optional. The company and entitlement
+must exist in billetsys and apply to every row.</p>
+<p>If the base URL is filled in, it must start with <code>http://</code>
+or <code>https://</code>, and <code>external_issue_link</code> is set to
+the base URL + <code>show_bug.cgi?id=</code> + <code>bug_id</code>. If
+it is left empty, <code>external_issue_link</code> stays empty. The
+ticket can still be traced through <code>source_key</code> and the
+“Imported from Bugzilla bug #101” line in the initial message.</p>
+<p>The time zone of the export is set in Bugzilla under Preferences, in
+the field “Timezone used to display dates and times”. The default, “Site
+Default”, is the time zone of the Bugzilla server.</p>
+<h3 id="field-mapping">Field mapping</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>billetsys field</th>
+<th>Bugzilla source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_system</code></td>
+<td>Fixed value <code>bugzilla</code></td>
+</tr>
+<tr>
+<td><code>source_key</code></td>
+<td><code>bug_id</code></td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>short_desc</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>bug_status</code> (see Status)</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>opendate</code>, if exported, converted from the time zone
+chosen on the import page and reformatted to ISO
+<code>YYYY-MM-DDTHH:MM:SS</code></td>
+</tr>
+<tr>
+<td><code>external_issue_link</code></td>
+<td>Base URL + <code>show_bug.cgi?id=</code> + <code>bug_id</code>,
+empty if no base URL is given</td>
+</tr>
+<tr>
+<td><code>initial_message</code></td>
+<td>Summary and other Bugzilla fields (see Initial message)</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td><code>Bug</code>, or <code>Feature</code> when
+<code>bug_severity</code> is <code>enhancement</code></td>
+</tr>
+<tr>
+<td><code>requester_email</code></td>
+<td>Not mapped. The importing user is used</td>
+</tr>
+<tr>
+<td><code>company</code>, <code>entitlement</code></td>
+<td>Chosen on the import page</td>
+</tr>
+</tbody>
+</table>
+<h3 id="status">Status</h3>
+<p>Bugzilla statuses are configurable, and the CSV does not say whether
+a status is open or closed. A fresh Bugzilla uses
+<code>UNCONFIRMED</code>, <code>CONFIRMED</code>,
+<code>IN_PROGRESS</code>, <code>RESOLVED</code> and
+<code>VERIFIED</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Bugzilla status</th>
+<th>billetsys status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RESOLVED</code>, <code>VERIFIED</code>,
+<code>CLOSED</code></td>
+<td><code>Closed</code></td>
+</tr>
+<tr>
+<td>Any other status</td>
+<td><code>Open</code></td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>Closed</code> is shown in the closed view.</p>
+<h3 id="initial-message">Initial message</h3>
+<p>The initial message contains the summary and the Bugzilla fields that
+have no place in a billetsys ticket. Empty values, and a resolution of
+<code>---</code>, are left out:</p>
+<pre><code>Summary: Replica lags after restart
+
+Imported from Bugzilla bug #101
+Product: Database
+Component: Replication
+Assignee: dev@example.com
+Status: RESOLVED
+Resolution: FIXED</code></pre>
+<h3 id="limitations">Limitations</h3>
+<ul>
+<li>Descriptions, comments and attachments are not imported</li>
+<li>The reporter is not mapped, since it may not exist in billetsys</li>
+<li>Anonymous exports cut <code>assigned_to</code> down to the part
+before the <code>@</code></li>
+<li><code>resolution</code> and <code>assigned_to</code> are only kept
+in the initial message</li>
+<li>The close date is not imported. <code>changeddate</code> is the last
+modification time</li>
+<li><code>opendate</code> has no time zone. It uses the time zone of the
+Bugzilla user who exported it</li>
+<li>Logged-in exports replace <code>\</code> with the fullwidth
+backslash <code>＼</code> (U+FF3C). This is reversed on import</li>
+<li>Bugzilla cuts an export at <code>max_search_results</code> bugs
+(10000 by default) without a warning, and billetsys rejects uploads
+larger than 5 MB. Split larger migrations into several searches, for
+example one per product</li>
+<li>Bugs that the exporting user is not allowed to see are left out
+without a warning. Being an administrator is not enough</li>
+<li>Custom statuses that mean closed need to be changed before the
+import</li>
+<li>Duplicate detection uses <code>source_system</code> and
+<code>source_key</code>, as for CSV imports</li>
+</ul>
 <h2 id="future-adapters">Future adapters</h2>
 <p>The import structure is designed so that new adapters can emit the
-same normalized ticket import rows used by the CSV source.</p>
-<p>That means future support for Jira and Bugzilla can be added as new
-import sources while reusing the same validation, ticket creation,
-duplicate handling, and result reporting pipeline.</p>
+same normalized ticket import rows used by the CSV source. The Bugzilla
+source works this way.</p>
+<p>That means future support for Jira can be added as a new import
+source while reusing the same validation, ticket creation, duplicate
+handling, and result reporting pipeline.</p>
     <div class="doc-footer-nav">
       <a class="prev" href="email.html">Email</a>
       <a class="next" href="articles.html">Articles</a>

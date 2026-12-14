@@ -92,6 +92,7 @@
       <div class="sidebar-section-title">Account &amp; Security</div>
       <ul>
         <li><a href="profile.html">Profile</a></li>
+        <li><a href="availability.html">Availability</a></li>
         <li><a href="security.html">Security</a></li>
         <li><a href="password-reset.html">Password Reset</a></li>
       </ul>
@@ -100,6 +101,7 @@
       <div class="sidebar-section-title">Development</div>
       <ul>
         <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="events.html">Events</a></li>
         <li><a href="building.html" class="active">Building</a></li>
       </ul>
     </div>
@@ -109,6 +111,10 @@
       <ul>
       <li><a href="#building" id="toc-building">Building</a>
       <ul>
+      <li><a href="#requirements"
+      id="toc-requirements">Requirements</a></li>
+      <li><a href="#first-run" id="toc-first-run">First run</a></li>
+      <li><a href="#keycloak" id="toc-keycloak">Keycloak</a></li>
       <li><a href="#development-workflow"
       id="toc-development-workflow">Development workflow</a></li>
       <li><a href="#production-build"
@@ -123,38 +129,118 @@
 
   <main class="doc-content">
 <h1 id="building">Building</h1>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><a href="https://openjdk.org/">Java</a> 25</li>
+<li><a href="https://maven.apache.org/">Maven</a></li>
+<li><a href="https://nodejs.org/">Node.js</a> 24 and npm</li>
+<li><a href="https://www.python.org/">Python</a> 3</li>
+<li>make</li>
+<li><a href="https://git-scm.com/">Git</a></li>
+<li><a href="https://podman.io/">Podman</a> or <a
+href="https://www.docker.com/">Docker</a>, with compose
+(<code>podman-compose</code>, <code>podman compose</code> or
+<code>docker compose</code>)</li>
+<li><a href="https://pandoc.org/">pandoc</a> with the <a
+href="https://github.com/Wandmalfarbe/pandoc-latex-template">Eisvogel</a>
+template and xelatex, to build the manual</li>
+</ul>
+<h2 id="first-run">First run</h2>
+<p>From the repository root, copy the example environment file:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .env.example .env</span></code></pre></div>
+<p>In development <code>.env</code> is optional: without it outgoing
+email is mocked and CAPTCHA is off. Fill it in to test CAPTCHA or real
+SMTP delivery.</p>
+<p>Start everything:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> full</span></code></pre></div>
+<p>This starts PostgreSQL 19, Keycloak, CAP and Valkey with
+<code>podman-compose</code>, <code>podman compose</code> or
+<code>docker compose</code>, runs the checks and tests, builds the
+manual when pandoc is installed, and starts billetsys at <a
+href="http://localhost:5173" class="uri">http://localhost:5173</a>.</p>
+<p>Keycloak runs at <a href="http://localhost:8180"
+class="uri">http://localhost:8180</a> with the <code>billetsys</code>
+realm, which is generated from
+<code>contrib/keycloak/keycloak-realm.template.json</code> and
+<code>contrib/keycloak/.env-keycloak</code>.</p>
+<p>PostgreSQL listens on <code>127.0.0.1:5432</code> with database, user
+and password <code>ticketdb</code>. Only <code>DB_HOST</code> and
+<code>DB_PORT</code> can be changed, through environment variables.</p>
+<p>When pandoc, the Eisvogel template or xelatex is missing,
+<code>make full</code> says that it skipped the manual and starts the
+application anyway. <code>make docs</code> still fails in that case.</p>
+<p>Sign in with one of the development only test accounts, such as
+<code>admin</code> / <code>admin</code>. The accounts are listed in
+<code>README.md</code>.</p>
+<h2 id="keycloak">Keycloak</h2>
+<p>Keycloak is required. <code>make platform-start</code>, which
+<code>make full</code> runs, starts it at <a
+href="http://localhost:8180" class="uri">http://localhost:8180</a>,
+listening on <code>127.0.0.1</code> only, with the
+<code>billetsys</code> realm imported from
+<code>contrib/keycloak/keycloak-realm.json</code>.</p>
+<p>That file is not in Git. <code>make platform-start</code> generates
+it from <code>contrib/keycloak/keycloak-realm.template.json</code> and
+<code>contrib/keycloak/.env-keycloak</code>, and creates
+<code>.env-keycloak</code> from <code>.env-keycloak.example</code> when
+it is missing. Edit <code>.env-keycloak</code> to change the realm, for
+example to configure SMTP.</p>
+<p><code>make platform-start</code> also generates a random CAP admin
+key into <code>contrib/cap/.env-cap</code> when it is missing.</p>
+<p>Keycloak imports the realm only when its container is created, so
+after a change run</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> platform-stop</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> platform-start</span></code></pre></div>
+<p>The Keycloak administration console is at <a
+href="http://localhost:8180/admin"
+class="uri">http://localhost:8180/admin</a> with <code>admin</code> /
+<code>admin</code>.</p>
+<p>The login pages use the <code>billetsys</code> theme from
+<code>contrib/keycloak/themes/billetsys</code>, which takes the
+installation’s name, logo and colors from the backend’s public
+<code>/api/public/branding</code> endpoint, so they match the branding
+set under <strong>Owner</strong>. See
+<code>contrib/keycloak/README.md</code>.</p>
+<p>If the browser shows a Keycloak “Page not found” page, the realm was
+not imported. Run the two commands above.</p>
 <h2 id="development-workflow">Development workflow</h2>
 <p>[<strong>billetsys</strong>][billetsys] uses [Quarkus][quarkus] for
 the backend and integrates the React frontend through [Quinoa][quinoa]
 and [Vite][vite].</p>
-<p>For normal development, start the application from the repository
-root with</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> quarkus:dev</span></code></pre></div>
+<p>For normal development, start the compose services with
+<code>make platform-start</code>, then the application from the
+repository root with</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> run</span></code></pre></div>
 <p>Keep this command running while you work. Backend changes are handled
 by Quarkus dev mode and frontend changes are reloaded through the Vite
 dev server without rebuilding or restarting the application.</p>
 <p>Use</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean quarkus:dev</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean quarkus:dev</span></code></pre></div>
 <p>only when you need to clear <code>target/</code> and force a fresh
 rebuild because local build output looks stale or inconsistent.</p>
 <h2 id="production-build">Production build</h2>
 <p>To create a production-style build from the repository root, run</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> package</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> package</span></code></pre></div>
 <p>This packages the backend and frontend together.</p>
 <p>Use</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean package</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean package</span></code></pre></div>
 <p>only when you want to remove previous build output before
 packaging.</p>
 <h2 id="frontend-packaging">Frontend packaging</h2>
 <p>The frontend source lives in <code>src/frontend</code>.</p>
-<p>In development mode, Quinoa proxies requests under <code>/app</code>
-to the Vite dev server.</p>
+<p>In development mode, Quinoa starts the Vite dev server on <a
+href="http://localhost:5173" class="uri">http://localhost:5173</a>,
+which is the address to open. Vite serves page loads, its own files and
+the files in <code>src/frontend/public</code>, and forwards every other
+request to the backend at <a href="http://localhost:8080"
+class="uri">http://localhost:8080</a>, or at
+<code>BILLETSYS_BACKEND_URL</code> when set.</p>
+<p>The backend on <a href="http://localhost:8080"
+class="uri">http://localhost:8080</a> works too. There, Quinoa gets the
+frontend’s pages and files from Vite.</p>
 <p>During packaging, Quinoa builds the frontend into
 <code>src/frontend/dist</code> and stages the packaged frontend assets
 under <code>target/quinoa/build</code>.</p>
-<p>Browser routes such as <code>/profile</code> and
-<code>/users/...</code> continue to be handled through the backend shell
-handoff while static frontend assets remain under <code>/app</code>.</p>
 <h2 id="makefile">Makefile</h2>
 <p>The targets are</p>
 <ul>
@@ -164,14 +250,27 @@ handoff while static frontend assets remain under <code>/app</code>.</p>
 <li><code>run</code> - Run in development mode</li>
 <li><code>test</code> - Run test cases</li>
 <li><code>docs</code> - Generate documentation</li>
-<li><code>db-drop</code> - Drop the database</li>
-<li><code>db-create</code> - Create the database</li>
-<li><code>platform</code> - Start compose services (CAP + Valkey)</li>
-<li><code>full</code> - Run everything (db-drop, db-create, platform,
-clean, format, test, docs, run)</li>
+<li><code>docs-optional</code> - Generate documentation, or say why it
+was skipped</li>
+<li><code>setup</code> - Install frontend dependencies and the Git
+hooks</li>
+<li><code>keycloak-realm</code> - Generate the Keycloak realm file</li>
+<li><code>platform-start</code> - Generate the Keycloak realm file and
+start compose services (PostgreSQL + Keycloak + CAP + Valkey)</li>
+<li><code>platform-stop</code> - Stop and remove the compose containers,
+keeping their data</li>
+<li><code>reset</code> - Stop the compose services and delete the
+PostgreSQL and Valkey data, after confirmation</li>
+<li><code>full</code> - Run everything (platform-start, clean, format,
+test, docs-optional, run)</li>
 </ul>
+<p><code>platform-start</code>, <code>platform-stop</code> and
+<code>reset</code> choose the container runtime with the same rule:
+<code>podman-compose</code>, else <code>podman compose</code> when it
+can reach Podman, else <code>docker compose</code> when it can reach
+Docker.</p>
     <div class="doc-footer-nav">
-      <a class="prev" href="architecture.html">Architecture</a>
+      <a class="prev" href="events.html">Events</a>
       <span></span>
     </div>
   </main>

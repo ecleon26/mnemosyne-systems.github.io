@@ -35,6 +35,13 @@ cd doc
 ./generate.sh
 ```
 
+By default the manual is taken from `main`. To build the docs for a release,
+pass its tag:
+
+```sh
+BRANCH=0.4.0 ./generate.sh
+```
+
 Requirements: `pandoc` and an authenticated `gh` CLI (used to fetch the manual
 Markdown and its images from the repository).
 

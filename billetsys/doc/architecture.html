@@ -92,6 +92,7 @@
       <div class="sidebar-section-title">Account &amp; Security</div>
       <ul>
         <li><a href="profile.html">Profile</a></li>
+        <li><a href="availability.html">Availability</a></li>
         <li><a href="security.html">Security</a></li>
         <li><a href="password-reset.html">Password Reset</a></li>
       </ul>
@@ -100,6 +101,7 @@
       <div class="sidebar-section-title">Development</div>
       <ul>
         <li><a href="architecture.html" class="active">Architecture</a></li>
+        <li><a href="events.html">Events</a></li>
         <li><a href="building.html">Building</a></li>
       </ul>
     </div>
@@ -125,7 +127,7 @@
 href="https://github.com/mnemosyne-systems/billetsys"><strong>billetsys</strong></a>
 is built on <a
 href="https://en.wikipedia.org/wiki/Java_(programming_language)">Java</a>
-25 and <a href="https://quarkus.io/">Quarkus</a> 3.33 using <a
+25 and <a href="https://quarkus.io/">Quarkus</a> 4.0.1 using <a
 href="https://www.postgresql.org/">PostgreSQL</a> as the database.</p>
 <p>The data model is defined in <code>model/</code> using JPA entities
 backed by <a
@@ -296,6 +298,16 @@ href="https://highlightjs.org/">highlight.js</a>.</p>
         BIGINT entitlement_id PK, FK
         BIGINT support_level_id PK, FK
     }
+    
+    EVENTS {
+        BIGINT id PK
+        BIGINT event_type
+        TIMESTAMP created_at
+        BIGINT entity_id
+        BIGINT company_id
+        BIGINT user_id
+        STRING event_value
+    }
 
     COUNTRY ||--o{ TIMEZONE : has
     COUNTRY ||--o{ COMPANY : locates
@@ -327,7 +339,7 @@ href="https://highlightjs.org/">highlight.js</a>.</p>
     CATEGORY ||--o{ TICKET : categorizes</code></pre>
     <div class="doc-footer-nav">
       <a class="prev" href="password-reset.html">Password Reset</a>
-      <a class="next" href="building.html">Building</a>
+      <a class="next" href="events.html">Events</a>
     </div>
   </main>
 </div>

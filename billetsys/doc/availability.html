@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Availability — billetsys</title>
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="doc.css" />
+  <style>
+    .doc-content img { max-width: min(100%, 760px); height: auto; display: block; border: 1px solid var(--border); border-radius: 8px; margin: 1.5rem 0; }
+    .doc-content figure { margin: 1.5rem 0; }
+    .doc-content figcaption { font-size: 0.8rem; color: var(--text-3); margin-top: 0.5rem; }
+  </style>
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('bs-theme') || 'light');</script>
+</head>
+<body>
+
+<nav class="doc-nav">
+  <a class="doc-nav-logo" href="../index.html">
+    <img src="logo/logo-32.png" alt="" width="20" height="20" style="vertical-align:-5px;margin-right:.45rem" />BILLETSYS
+  </a>
+  <ul class="doc-nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../features.html">Features</a></li>
+    <li><a href="introduction.html">Docs</a></li>
+    <li><a href="../releases.html">Releases</a></li>
+    <li><a href="https://mnemosyne-systems.ai/products/billetsys/" target="_blank">Support</a></li>
+  </ul>
+  <div class="doc-nav-right">
+    <a href="https://github.com/mnemosyne-systems/billetsys" target="_blank">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Overview</div>
+      <ul>
+        <li><a href="introduction.html">Introduction</a></li>
+        <li><a href="getting-started.html">Getting Started</a></li>
+        <li><a href="navigation.html">Navigation</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Roles</div>
+      <ul>
+        <li><a href="roles.html">Roles Overview</a></li>
+        <li><a href="user.html">User</a></li>
+        <li><a href="superuser.html">Superuser</a></li>
+        <li><a href="tam.html">TAM</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Working with Tickets</div>
+      <ul>
+        <li><a href="tickets.html">Tickets</a></li>
+        <li><a href="messages.html">Messages</a></li>
+        <li><a href="attachments.html">Attachments</a></li>
+        <li><a href="email.html">Email</a></li>
+        <li><a href="import.html">Ticket Import</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Knowledge &amp; Reporting</div>
+      <ul>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="pdf.html">PDF Export</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Administration</div>
+      <ul>
+        <li><a href="companies.html">Companies</a></li>
+        <li><a href="users.html">Users</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="entitlements.html">Entitlements</a></li>
+        <li><a href="levels.html">Levels</a></li>
+        <li><a href="versions.html">Versions</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Account &amp; Security</div>
+      <ul>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="availability.html" class="active">Availability</a></li>
+        <li><a href="security.html">Security</a></li>
+        <li><a href="password-reset.html">Password Reset</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Development</div>
+      <ul>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="building.html">Building</a></li>
+      </ul>
+    </div>
+    <hr class="sidebar-divider" />
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">On this page</div>
+      <ul>
+      <li><a href="#availability" id="toc-availability">Availability</a>
+      <ul>
+      <li><a href="#purpose" id="toc-purpose">Purpose</a></li>
+      <li><a href="#personal-availability"
+      id="toc-personal-availability">Personal availability</a></li>
+      <li><a href="#creating-availability"
+      id="toc-creating-availability">Creating availability</a></li>
+      <li><a href="#updating-and-deleting-availability"
+      id="toc-updating-and-deleting-availability">Updating and deleting
+      availability</a></li>
+      <li><a href="#company-wide-availability"
+      id="toc-company-wide-availability">Company-wide
+      availability</a></li>
+      <li><a href="#managing-company-availability"
+      id="toc-managing-company-availability">Managing company
+      availability</a></li>
+      <li><a href="#viewing-other-users-availability"
+      id="toc-viewing-other-users-availability">Viewing other users’
+      availability</a></li>
+      <li><a href="#availability-in-tickets"
+      id="toc-availability-in-tickets">Availability in tickets</a></li>
+      <li><a href="#date-rules" id="toc-date-rules">Date rules</a></li>
+      <li><a href="#reason" id="toc-reason">Reason</a></li>
+      <li><a href="#operational-value"
+      id="toc-operational-value">Operational value</a></li>
+      <li><a href="#keyboard-shortcuts"
+      id="toc-keyboard-shortcuts">Keyboard shortcuts</a></li>
+      </ul></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="doc-content">
+<h1 id="availability">Availability</h1>
+<p>The <strong>Availability</strong> feature lets users indicate when
+they are unavailable, such as when they are out of the office. This
+information helps support teams understand when a reply should not be
+expected and provides additional context when working with tickets.</p>
+<h2 id="purpose">Purpose</h2>
+<p>Availability provides a clear way to record periods when a user or an
+entire company is unavailable.</p>
+<p>This makes it possible for billetsys to represent absence and
+company-wide closures without relying only on ticket status or manual
+communication.</p>
+<h2 id="personal-availability">Personal availability</h2>
+<p>Users can create personal availability periods to indicate when they
+are not available.</p>
+<p>A personal availability entry includes:</p>
+<ul>
+<li>Start date</li>
+<li>End date</li>
+<li>Reason</li>
+</ul>
+<p>The start and end dates define the period during which the user is
+unavailable.</p>
+<h2 id="creating-availability">Creating availability</h2>
+<p>To create a personal availability period, open the
+<strong>Availability</strong> page and add a new entry.</p>
+<p>Select the start and end dates and optionally provide a reason for
+the absence.</p>
+<p>The reason helps other users understand the context of the
+unavailable period.</p>
+<h2 id="updating-and-deleting-availability">Updating and deleting
+availability</h2>
+<p>Users can update or delete their own availability entries.</p>
+<p>Updating an entry changes the dates or reason associated with that
+period.</p>
+<p>Deleting an entry removes the personal availability period from the
+calendar and from ticket-related availability information.</p>
+<h2 id="company-wide-availability">Company-wide availability</h2>
+<p>Company-wide availability is used for periods when an entire company
+is unavailable.</p>
+<p>This can be useful for:</p>
+<ul>
+<li>Company holidays</li>
+<li>Office closures</li>
+<li>Organization-wide breaks</li>
+<li>Other periods when the company should not be expected to
+respond</li>
+</ul>
+<p>Company-wide availability is associated with the company rather than
+an individual user.</p>
+<h2 id="managing-company-availability">Managing company
+availability</h2>
+<p>Company-wide availability can only be managed by users with the
+required permissions.</p>
+<p>Support and Superuser users can manage company-wide availability for
+their own company, while users without the required permissions cannot
+create or modify these entries.</p>
+<p>Company isolation is enforced so that company availability cannot be
+managed across different companies.</p>
+<h2 id="viewing-other-users-availability">Viewing other users’
+availability</h2>
+<p>Availability visibility depends on the user’s role.</p>
+<p>Regular users and TAMs can see their own availability together with
+company-wide availability.</p>
+<p>Support and Superuser users can also view the availability of any
+other user.</p>
+<p>On the Availability page, Support and Superuser users can search for
+a user and view that user’s availability periods. When viewing another
+user’s availability, the entries are shown read-only.</p>
+<p>Users cannot manage another user’s availability.</p>
+<h2 id="availability-in-tickets">Availability in tickets</h2>
+<p>Availability is also used as context when working with tickets.</p>
+<p>When a ticket is associated with an unavailable user or an
+unavailable company, billetsys can display an availability warning to
+help support teams understand that a response may be delayed.</p>
+<p>The warning provides additional context without changing the ticket
+itself.</p>
+<h2 id="date-rules">Date rules</h2>
+<p>Availability uses calendar dates rather than specific times.</p>
+<p>The end date must not be before the start date.</p>
+<p>A single-day availability period is valid when the start date and end
+date are the same.</p>
+<p>Personal availability periods cannot overlap with another personal
+availability period for the same user.</p>
+<h2 id="reason">Reason</h2>
+<p>The reason is optional and can be used to explain why the user or
+company is unavailable.</p>
+<p>The reason is limited to <strong>255 characters</strong>.</p>
+<h2 id="operational-value">Operational value</h2>
+<p>Availability gives support teams additional context when deciding how
+to handle tickets and when a response should be expected.</p>
+<p>Together with ticket information, it helps make periods of absence
+and company-wide closures visible without requiring users to communicate
+the same information manually.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>Like other list and form views in the application, the Availability
+page supports the application’s standard keyboard navigation
+shortcuts.</p>
+<p>See the <strong>Navigation</strong> chapter for more details.</p>
+    <div class="doc-footer-nav">
+      <a class="prev" href="profile.html">Profile</a>
+      <a class="next" href="security.html">Security</a>
+    </div>
+  </main>
+</div>
+
+<footer class="doc-site-footer">
+  <span>EPL&nbsp;v2.0 · <a href="https://mnemosyne-systems.ai/" target="_blank">mnemosyne systems</a></span>
+  <span>Generated with pandoc from the <a href="https://github.com/mnemosyne-systems/billetsys/tree/main/doc/manual/en" target="_blank">billetsys manual</a></span>
+</footer>
+
+<script>
+  (function() {
+    var btn = document.getElementById('theme-toggle');
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('bs-theme', t);
+      btn.querySelector('.icon-sun').style.display = t === 'dark' ? 'block' : 'none';
+      btn.querySelector('.icon-moon').style.display = t === 'light' ? 'block' : 'none';
+    }
+    applyTheme(localStorage.getItem('bs-theme') || 'light');
+    btn.addEventListener('click', function() {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  })();
+</script>
+</body>
+</html>

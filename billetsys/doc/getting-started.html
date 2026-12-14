@@ -92,6 +92,7 @@
       <div class="sidebar-section-title">Account &amp; Security</div>
       <ul>
         <li><a href="profile.html">Profile</a></li>
+        <li><a href="availability.html">Availability</a></li>
         <li><a href="security.html">Security</a></li>
         <li><a href="password-reset.html">Password Reset</a></li>
       </ul>
@@ -100,6 +101,7 @@
       <div class="sidebar-section-title">Development</div>
       <ul>
         <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="events.html">Events</a></li>
         <li><a href="building.html">Building</a></li>
       </ul>
     </div>
@@ -112,12 +114,9 @@
       <ul>
       <li><a href="#requirements"
       id="toc-requirements">Requirements</a></li>
-      <li><a href="#postgresql-setup"
-      id="toc-postgresql-setup">PostgreSQL setup</a></li>
       <li><a href="#get-the-source-code"
       id="toc-get-the-source-code">Get the source code</a></li>
-      <li><a href="#start-support-services"
-      id="toc-start-support-services">Start support services</a></li>
+      <li><a href="#configure" id="toc-configure">Configure</a></li>
       <li><a href="#start-billetsys" id="toc-start-billetsys">Start
       billetsys</a></li>
       <li><a href="#first-login" id="toc-first-login">First
@@ -145,47 +144,57 @@ alt="Application after startup" />
 <ul>
 <li><a href="https://openjdk.org/">Java</a> 25</li>
 <li><a href="https://maven.apache.org/">Maven</a></li>
-<li><a href="https://www.postgresql.org/">PostgreSQL</a></li>
+<li><a href="https://nodejs.org/">Node.js</a> 24 and npm</li>
+<li><a href="https://www.python.org/">Python</a> 3</li>
+<li>make</li>
 <li><a href="https://git-scm.com/">Git</a></li>
+<li><a href="https://podman.io/">Podman</a> or <a
+href="https://www.docker.com/">Docker</a>, with compose
+(<code>podman-compose</code>, <code>podman compose</code> or
+<code>docker compose</code>)</li>
+<li><a href="https://pandoc.org/">pandoc</a> with the <a
+href="https://github.com/Wandmalfarbe/pandoc-latex-template">Eisvogel</a>
+template and xelatex, to build the manual</li>
 </ul>
-<h2 id="postgresql-setup">PostgreSQL setup</h2>
-<p>The default local configuration expects a PostgreSQL database named
-<code>ticketdb</code> and a database user with username
-<code>ticketdb</code> and password <code>ticketdb</code>.</p>
-<p>Create the user and database in PostgreSQL:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">createuser</span> <span class="at">-P</span> ticketdb</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">createdb</span> <span class="at">-E</span> UTF8 <span class="at">-O</span> ticketdb ticketdb</span></code></pre></div>
-<p>If you already have an existing local database and want to recreate
-it from scratch, you can do:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dropdb</span> ticketdb</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">createdb</span> <span class="at">-E</span> UTF8 <span class="at">-O</span> ticketdb ticketdb</span></code></pre></div>
-<p>The application connects to PostgreSQL on <code>localhost:5432</code>
-by default. These defaults can be changed through environment variables
-such as <code>DB_HOST</code> and <code>DB_PORT</code> if needed.</p>
 <h2 id="get-the-source-code">Get the source code</h2>
 <p>Clone the repository and enter the project directory:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/mnemosyne-systems/billetsys.git</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> billetsys</span></code></pre></div>
-<h2 id="start-support-services">Start support services</h2>
-<p>Billetsys uses a local CAP service for CAPTCHA protection on the
-password reset flow. Start the support services before starting the
-application:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> platform</span></code></pre></div>
-<p>This detects whether you have Podman Compose or Docker Compose and
-starts the containers defined in <code>docker-compose.yml</code>. If
-neither is installed, the command is skipped with a warning.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/mnemosyne-systems/billetsys.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> billetsys</span></code></pre></div>
+<h2 id="configure">Configure</h2>
+<p>Copy the example environment file:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .env.example .env</span></code></pre></div>
+<p>In development <code>.env</code> is optional: without it outgoing
+email is mocked and CAPTCHA is off. Fill it in to test CAPTCHA or real
+SMTP delivery.</p>
 <h2 id="start-billetsys">Start billetsys</h2>
-<p>Start the application in Quarkus development mode:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mvn</span> clean quarkus:dev</span></code></pre></div>
-<p>On startup, billetsys will connect to PostgreSQL, update the schema,
-and load bootstrap data.</p>
-<p>The application listens on:</p>
-<ul>
-<li><code>Http://localhost:8080</code></li>
-<li><code>Https://localhost:8443</code></li>
-</ul>
+<p>Billetsys stores its data in PostgreSQL and signs users in through
+Keycloak. Start everything:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> full</span></code></pre></div>
+<p>This starts PostgreSQL 19, Keycloak, CAP and Valkey with
+<code>podman-compose</code>, <code>podman compose</code> or
+<code>docker compose</code>, runs the checks and tests, builds the
+manual when pandoc is installed, and starts billetsys at <a
+href="http://localhost:5173" class="uri">http://localhost:5173</a>.</p>
+<p>Keycloak runs at <a href="http://localhost:8180"
+class="uri">http://localhost:8180</a> with the <code>billetsys</code>
+realm, which is generated from
+<code>contrib/keycloak/keycloak-realm.template.json</code> and
+<code>contrib/keycloak/.env-keycloak</code>.</p>
+<p>PostgreSQL listens on <code>127.0.0.1:5432</code> with database, user
+and password <code>ticketdb</code>. Only <code>DB_HOST</code> and
+<code>DB_PORT</code> can be changed, through environment variables.</p>
+<p>On startup, billetsys connects to PostgreSQL, updates the schema, and
+loads bootstrap data. The backend listens on
+<code>http://localhost:8080</code> and
+<code>https://localhost:8443</code>.</p>
+<p>Run <code>make platform-stop</code> to stop the containers and keep
+their data, or <code>make reset</code> to stop them and delete the
+PostgreSQL and Valkey data after asking for confirmation.</p>
 <h2 id="first-login">First login</h2>
-<p>The seeded development users include the following accounts:</p>
+<p>In development mode the following test accounts are created. The
+Keycloak realm that <code>make platform-start</code> imports has the
+same accounts with their roles, so this setup is for development
+only:</p>
 <ul>
 <li>User: <code>user1</code> / <code>user1</code></li>
 <li>User: <code>user2</code> / <code>user2</code></li>

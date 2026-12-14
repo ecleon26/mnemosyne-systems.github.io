@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Install — billetsys</title>
-  <meta name="description" content="Install billetsys: set up PostgreSQL, clone the repository, start the support services, and run the application in Quarkus development mode." />
+  <meta name="description" content="Install billetsys: clone the repository and run make full to start PostgreSQL, Keycloak and the support services, then sign in with seeded users for every role." />
   <link rel="icon" href="favicon.ico" />
   <link rel="stylesheet" href="style.css" />
   <style>
@@ -90,7 +90,7 @@
     <p class="hero-eyebrow">Installation</p>
     <h1 class="hero-title">From clone to login,<br>in a few commands.</h1>
     <p class="hero-subtitle" style="margin-bottom: 0;">
-      Set up a local development environment for billetsys with PostgreSQL and run it in Quarkus dev mode. You'll need Java 25, Maven, PostgreSQL, and Git.
+      Set up a local development environment for billetsys. One <code>make</code> target starts PostgreSQL, Keycloak and the support services in containers, then runs the application.
     </p>
   </section>
 
@@ -103,9 +103,10 @@
           <p>Make sure the following tools are available before you begin:</p>
           <div class="terminal-block">
             <div><span class="dim"># required</span></div>
-            <div><span class="k">Java</span> 25 · <span class="k">Maven</span> · <span class="k">PostgreSQL</span> · <span class="k">Git</span></div>
+            <div><span class="k">Java</span> 25 · <span class="k">Maven</span> · <span class="k">Node.js</span> 24 + npm · <span class="k">Python</span> 3 · <span class="k">make</span> · <span class="k">Git</span></div>
+            <div><span class="k">Podman</span> or <span class="k">Docker</span> with compose</div>
           </div>
-          <p class="step-note">A container engine — <a href="https://podman.io/" target="_blank">Podman</a> or <a href="https://www.docker.com/" target="_blank">Docker</a> with Compose — is recommended for the captcha support service.</p>
+          <p class="step-note">PostgreSQL and Keycloak run in containers, so you don't need to install them. To build the manual you also need <a href="https://pandoc.org/" target="_blank">pandoc</a> with the Eisvogel template and xelatex.</p>
         </div>
       </div>
 
@@ -121,46 +122,35 @@
       </div>
 
       <div class="step-block reveal">
-        <div class="step-header"><span class="step-num">03</span><h3>Set up PostgreSQL</h3></div>
+        <div class="step-header"><span class="step-num">03</span><h3>Configure</h3></div>
         <div class="step-body">
-          <p>The default local configuration expects a database named <code>ticketdb</code> and a user <code>ticketdb</code> with password <code>ticketdb</code>. Create them:</p>
+          <p>Copy the example environment file:</p>
           <div class="terminal-block">
-            <div><span class="p">createuser</span> -P ticketdb</div>
-            <div><span class="p">createdb</span> -E UTF8 -O ticketdb ticketdb</div>
+            <div><span class="p">cp</span> .env.example .env</div>
           </div>
-          <p class="step-note">billetsys connects to PostgreSQL on <code>localhost:5432</code> by default. Override with <code>DB_HOST</code> and <code>DB_PORT</code> if needed. To start fresh, <code>dropdb ticketdb</code> then recreate it.</p>
+          <p class="step-note">In development <code>.env</code> is optional: without it outgoing email is mocked and captcha is off. Fill it in to test captcha or real SMTP delivery.</p>
         </div>
       </div>
 
       <div class="step-block reveal">
-        <div class="step-header"><span class="step-num">04</span><h3>Start support services</h3></div>
+        <div class="step-header"><span class="step-num">04</span><h3>Start billetsys</h3></div>
         <div class="step-body">
-          <p>billetsys uses a local CAP service for captcha protection on the password-reset flow. Start it before the application:</p>
+          <p>Start everything with a single command:</p>
           <div class="terminal-block">
-            <div><span class="p">make</span> platform</div>
-          </div>
-          <p class="step-note">This detects Podman Compose or Docker Compose and starts the containers in <code>docker-compose.yml</code>. If neither is installed, the step is skipped with a warning.</p>
-        </div>
-      </div>
-
-      <div class="step-block reveal">
-        <div class="step-header"><span class="step-num">05</span><h3>Start billetsys</h3></div>
-        <div class="step-body">
-          <p>Start the application in Quarkus development mode:</p>
-          <div class="terminal-block">
-            <div><span class="p">mvn</span> clean quarkus:dev</div>
+            <div><span class="p">make</span> full</div>
             <div>&nbsp;</div>
-            <div><span class="g">listening on http://localhost:8080</span></div>
-            <div><span class="g">           https://localhost:8443</span></div>
+            <div><span class="g">billetsys  http://localhost:5173</span></div>
+            <div><span class="g">keycloak   http://localhost:8180</span></div>
           </div>
-          <p class="step-note">On startup, billetsys connects to PostgreSQL, updates the schema, and loads bootstrap data. In dev mode, outgoing email is mocked so you can test notification flows without a mail server.</p>
+          <p class="step-note">This starts PostgreSQL 19, Keycloak, CAP and Valkey with Podman Compose or Docker Compose, runs the checks and tests, builds the manual when pandoc is installed, and starts billetsys. PostgreSQL listens on <code>127.0.0.1:5432</code> with database, user and password <code>ticketdb</code>; override the location with <code>DB_HOST</code> and <code>DB_PORT</code>. Keycloak serves the generated <code>billetsys</code> realm.</p>
+          <p class="step-note">Run <code>make platform-stop</code> to stop the containers and keep their data, or <code>make reset</code> to stop them and delete the PostgreSQL and Valkey data.</p>
         </div>
       </div>
 
       <div class="step-block reveal">
-        <div class="step-header"><span class="step-num">06</span><h3>First login</h3></div>
+        <div class="step-header"><span class="step-num">05</span><h3>First login</h3></div>
         <div class="step-body">
-          <p>The seeded development users let you explore every role immediately:</p>
+          <p>Open <code>http://localhost:5173</code> and sign in through Keycloak. The development realm has seeded users for every role:</p>
           <table class="login-table">
             <thead><tr><th>Role</th><th>Username</th><th>Password</th></tr></thead>
             <tbody>
@@ -171,7 +161,7 @@
               <tr><td>Admin</td><td>admin</td><td>admin</td></tr>
             </tbody>
           </table>
-          <p class="step-note" style="margin-top: 1rem;">Additional seeded accounts include <code>user2</code>, <code>userb</code>, <code>superuser2</code>, <code>tam2</code>, and <code>support2</code>. See the <a href="doc/getting-started.html">Getting Started</a> guide for the full list.</p>
+          <p class="step-note" style="margin-top: 1rem;">Additional seeded accounts include <code>user2</code>, <code>userb</code>, <code>superuser2</code>, <code>tam2</code>, and <code>support2</code>. These accounts are for development only. See the <a href="doc/getting-started.html">Getting Started</a> guide for the full list.</p>
         </div>
       </div>
 

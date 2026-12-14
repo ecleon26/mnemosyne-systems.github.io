@@ -114,8 +114,8 @@
       <h2 class="section-title">Ready for real deployments.</h2>
       <div class="grid-3">
         <div class="g-cell">
-          <h3>CSV ticket import</h3>
-          <p>Bulk-onboard a backlog from another helpdesk. Each row becomes a ticket plus an initial message; the framework extends to Jira and Bugzilla.</p>
+          <h3>CSV import &amp; export</h3>
+          <p>Bulk-onboard a backlog from another helpdesk or a Bugzilla CSV export — each row becomes a ticket plus an initial message — and export ticket lists to CSV.</p>
         </div>
         <div class="g-cell">
           <h3>Branding</h3>
@@ -126,8 +126,8 @@
           <p>Authentication establishes identity; authorization scopes ticket, company, and admin areas per role — a core design principle.</p>
         </div>
         <div class="g-cell">
-          <h3>Sessions &amp; captcha</h3>
-          <p>Session inactivity handling, sign-out boundaries, and captcha support including the forgot-password flow.</p>
+          <h3>Keycloak sign-in</h3>
+          <p>Users sign in through Keycloak with JWT tokens; password changes and resets are handled by Keycloak, with captcha protection where needed.</p>
         </div>
         <div class="g-cell">
           <h3>TLS 1.3</h3>
@@ -165,7 +165,7 @@
             <tr><td>Frontend</td><td class="cmp-ou">React + TypeScript, bundled with Vite</td></tr>
             <tr><td>UI</td><td class="cmp-ou">shadcn/ui components with Tailwind CSS, Red Hat Text</td></tr>
             <tr><td>Build</td><td class="cmp-ou">Maven and Make, with Node.js and npm</td></tr>
-            <tr><td>Support services</td><td class="cmp-ou">CAP (captcha) + Valkey via Docker / Podman Compose</td></tr>
+            <tr><td>Support services</td><td class="cmp-ou">PostgreSQL, Keycloak, CAP (captcha) + Valkey via Docker / Podman Compose</td></tr>
             <tr><td>License</td><td class="cmp-ou">Eclipse Public License v2.0</td></tr>
           </tbody>
         </table>
@@ -181,7 +181,7 @@
           Stand up your support desk.
         </h2>
         <p style="font-size: 0.95rem; color: var(--text-2); max-width: 440px; margin: 0 auto 2.5rem; line-height: 1.8;">
-          Clone the repository, set up PostgreSQL, and run billetsys in Quarkus dev mode with seeded users for every role.
+          Clone the repository, run <code>make full</code>, and sign in with seeded users for every role.
         </p>
         <div style="display: flex; gap: 0.875rem; justify-content: center; flex-wrap: wrap;">
           <a href="install.html" class="btn-primary">Install billetsys</a>

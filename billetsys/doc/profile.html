@@ -92,6 +92,7 @@
       <div class="sidebar-section-title">Account &amp; Security</div>
       <ul>
         <li><a href="profile.html" class="active">Profile</a></li>
+        <li><a href="availability.html">Availability</a></li>
         <li><a href="security.html">Security</a></li>
         <li><a href="password-reset.html">Password Reset</a></li>
       </ul>
@@ -100,6 +101,7 @@
       <div class="sidebar-section-title">Development</div>
       <ul>
         <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="events.html">Events</a></li>
         <li><a href="building.html">Building</a></li>
       </ul>
     </div>
@@ -115,6 +117,9 @@
       information</a></li>
       <li><a href="#display-preferences"
       id="toc-display-preferences">Display preferences</a></li>
+      <li><a href="#message-order-preference"
+      id="toc-message-order-preference">Message order
+      preference</a></li>
       <li><a href="#notification-preferences"
       id="toc-notification-preferences">Notification
       preferences</a></li>
@@ -154,6 +159,7 @@ that shape daily use of the system, such as:</p>
 <li>Email address</li>
 <li>Preferred email format for outbound notifications</li>
 <li>Default rows for list views</li>
+<li>Default order for ticket messages</li>
 <li>Social or contact details</li>
 <li>Phone information</li>
 <li>Country and timezone</li>
@@ -168,6 +174,13 @@ available options are 10, 25, and 50. This preference is stored in the
 user profile and applied automatically across sessions.</p>
 <p>Individual list views can still override this default using the
 rows-per-page selector at the bottom of any paginated list.</p>
+<h2 id="message-order-preference">Message order preference</h2>
+<p>Users can also set a default order for <a
+href="#messages">messages</a> within a ticket: <strong>Newest
+first</strong> (the default) or <strong>Oldest first</strong>. This
+preference is stored in the user profile and used as the starting order
+the next time a ticket is opened. It can still be changed per ticket
+using the sort control above the message list.</p>
 <h2 id="notification-preferences">Notification preferences</h2>
 <p>Profile management also includes a user-level email format
 preference.</p>
@@ -212,7 +225,7 @@ to keep their identity and contact context aligned with the real work
 happening in the system.</p>
     <div class="doc-footer-nav">
       <a class="prev" href="versions.html">Versions</a>
-      <a class="next" href="security.html">Security</a>
+      <a class="next" href="availability.html">Availability</a>
     </div>
   </main>
 </div>

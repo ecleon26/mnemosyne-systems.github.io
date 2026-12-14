@@ -92,6 +92,7 @@
       <div class="sidebar-section-title">Account &amp; Security</div>
       <ul>
         <li><a href="profile.html">Profile</a></li>
+        <li><a href="availability.html">Availability</a></li>
         <li><a href="security.html">Security</a></li>
         <li><a href="password-reset.html">Password Reset</a></li>
       </ul>
@@ -100,6 +101,7 @@
       <div class="sidebar-section-title">Development</div>
       <ul>
         <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="events.html">Events</a></li>
         <li><a href="building.html">Building</a></li>
       </ul>
     </div>
@@ -117,6 +119,12 @@
       filtering</a></li>
       <li><a href="#visual-analysis" id="toc-visual-analysis">Visual
       analysis</a></li>
+      <li><a href="#pickup-time" id="toc-pickup-time">Pickup
+      time</a></li>
+      <li><a href="#first-response-time"
+      id="toc-first-response-time">First response time</a></li>
+      <li><a href="#resolution-time" id="toc-resolution-time">Resolution
+      time</a></li>
       <li><a href="#export" id="toc-export">Export</a></li>
       <li><a href="#role-perspective" id="toc-role-perspective">Role
       perspective</a></li>
@@ -157,9 +165,10 @@ such as:</p>
 <li>Tickets by category</li>
 <li>Tickets by company</li>
 <li>Ticket volume over time</li>
-<li>Average first-response time</li>
-<li>Average resolution time</li>
-<li>Resolution distribution</li>
+<li>First-response time (minimum, average, maximum)</li>
+<li>Resolution time (minimum, average, maximum)</li>
+<li>Pickup time (minimum, average, maximum)</li>
+<li>Resolution distribution (histogram by duration)</li>
 </ul>
 <p>These views help turn ticket data into operational insight.</p>
 <h2 id="company-and-scope">Company and scope</h2>
@@ -189,8 +198,48 @@ deteriorating.</p>
 <li>Which categories generate the most work</li>
 <li>Whether ticket volume is rising or falling</li>
 <li>Which companies generate the most cases</li>
-<li>Whether response and resolution times are acceptable</li>
+<li>Whether response, pickup, and resolution times are acceptable</li>
 </ul>
+<h2 id="pickup-time">Pickup time</h2>
+<p>The pickup time report shows how quickly tickets are picked up after
+they are created. It measures the time from ticket creation (opened) to
+the first assignment (assigned), grouped by category.</p>
+<p>For each category the report shows the minimum, average, and maximum
+pickup time in hours. This makes it possible to see both the typical
+pickup speed and outliers within the same view.</p>
+<p>Tickets that have been created but not yet assigned are still
+counted. For those tickets the current time is used as the end point, so
+long-waiting unassigned tickets increase the reported values instead of
+being excluded.</p>
+<p>Like the other reports, pickup time is available to roles with
+oversight responsibilities (admin, TAM, and superuser), each seeing the
+scope that matches their responsibility.</p>
+<h2 id="first-response-time">First response time</h2>
+<p>The first response time report shows how quickly tickets receive
+their first answer from the support team. It measures the time from the
+requester’s first message to the first reply by support, grouped by
+category.</p>
+<p>For each category the report shows the minimum, average, and maximum
+first response time in hours. This makes it possible to see both the
+typical response speed and outliers within the same view.</p>
+<p>Tickets that have not received a support reply yet are excluded
+entirely. Only tickets with an actual first response contribute to the
+reported values.</p>
+<p>Like the other reports, first response time is available to roles
+with oversight responsibilities (admin, TAM, and superuser), each seeing
+the scope that matches their responsibility.</p>
+<h2 id="resolution-time">Resolution time</h2>
+<p>The resolution time report shows how long tickets take to be
+resolved. It measures the time from the first message to the last
+message, grouped by category.</p>
+<p>For each category the report shows the minimum, average, and maximum
+resolution time in hours. This makes it possible to see both the typical
+resolution speed and outliers within the same view.</p>
+<p>Only tickets with status Closed are included. Tickets with other
+statuses are not counted yet because they have not been resolved.</p>
+<p>Like the other reports, resolution time is available to roles with
+oversight responsibilities (admin, TAM, and superuser), each seeing the
+scope that matches their responsibility.</p>
 <h2 id="export">Export</h2>
 <p>Billetsys also supports exporting reports so they can be shared
 outside the live application. This is useful when teams need a portable
