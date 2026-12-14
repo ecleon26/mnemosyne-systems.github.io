@@ -114,13 +114,14 @@
     .sec-head h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); font-weight: 700; letter-spacing: -0.01em; }
     .sec-head p { margin-top: 0.75rem; color: var(--ink-2); font-size: 1.1rem; }
 
-    /* ─── Featured orangu ─────────────────── */
+    /* ─── Featured projects ───────────────── */
     .feature {
       background: var(--bg); border: 1px solid var(--line);
       border-radius: 16px; overflow: hidden;
-      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      border-top: 4px solid var(--amber);
     }
-    .feature-left { padding: 3rem; border-right: 1px solid var(--line); }
+    .feature.is-billetsys { border-top-color: var(--crimson); }
+    .feature-left { padding: 3rem; }
     .feature-tag {
       font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--ink-3);
@@ -130,20 +131,28 @@
       margin: 0.5rem 0 0.2rem; color: var(--amber);
     }
     .feature-word.is-billetsys { color: var(--crimson); }
-    .feature.is-billetsys .flist h4::before { background: var(--crimson); }
     .feature-sub { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
-    .feature-desc { margin-top: 0.9rem; color: var(--ink-2); font-size: 0.95rem; line-height: 1.7; }
+    .feature-desc { margin-top: 0.9rem; color: var(--ink-2); font-size: 0.95rem; line-height: 1.7; max-width: 80ch; }
     .feature-actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
     .feature-actions .btn { font-size: 0.875rem; padding: 0.58rem 1.1rem; }
 
-    .feature-right { padding: 3rem; background: var(--bg-soft); }
-    .flist { list-style: none; }
-    .flist li { padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
-    .flist li:first-child { padding-top: 0; }
-    .flist li:last-child { border-bottom: none; padding-bottom: 0; }
+    .flist {
+      list-style: none; margin-top: 2rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    }
+    .flist li {
+      background: var(--bg-soft); border: 1px solid var(--line);
+      border-radius: 10px; padding: 1.25rem 1.3rem;
+      transition: border-color .15s, transform .15s;
+    }
+    .flist li:hover { border-color: var(--amber-line); transform: translateY(-2px); }
+    .feature.is-billetsys .flist li:hover { border-color: var(--crimson-line); }
     .flist h4 { font-size: 0.92rem; font-weight: 700; display: flex; align-items: center; gap: 0.55rem; }
-    .flist h4::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); flex-shrink: 0; }
-    .flist p { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.2rem; padding-left: 1.1rem; }
+    .flist h4::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+    .feature.is-billetsys .flist h4::before { background: var(--crimson); }
+    .flist p { font-size: 0.85rem; color: var(--ink-2); margin-top: 0.4rem; line-height: 1.55; }
+    @media (max-width: 1100px) { .flist { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px)  { .flist { grid-template-columns: 1fr; } }
 
     /* ─── Install pill ────────────────────── */
     .install {
@@ -151,10 +160,9 @@
       background: var(--surface-dk); color: #e6edf3;
       border-radius: 9px; padding: 0.7rem 0.7rem 0.7rem 1rem;
       font-family: 'Red Hat Mono', monospace; font-size: 0.85rem;
-      overflow-x: auto;
     }
     .install .p { color: #768496; }
-    .install .cmd { white-space: nowrap; flex: 1; }
+    .install .cmd { white-space: nowrap; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
     .install .copy {
       flex-shrink: 0; font-family: 'Red Hat Text', sans-serif; font-size: 0.75rem; font-weight: 600;
       background: rgba(255,255,255,0.12); color: #e6edf3; border: none;
@@ -193,9 +201,10 @@
     .foot-social a:hover { color: var(--brand); }
 
     @media (max-width: 760px) {
-      .feature { grid-template-columns: 1fr; }
-      .feature-left { border-right: none; border-bottom: 1px solid var(--line); padding: 2.25rem; }
-      .feature-right { padding: 2.25rem; }
+      .feature-left { padding: 2.25rem; }
+    }
+    @media (max-width: 560px) {
+      .feature-left { padding: 1.5rem; }
     }
   </style>
 </head>
@@ -255,22 +264,6 @@
           A complete, self-contained AI coding stack written end to end in Rust: the terminal environment, an on-demand model manager, and a native GGUF inference server. A focused, offline-first, Git-centric experience with a built-in code reviewer, and no data ever leaving your machine.
         </p>
 
-        <div class="install">
-          <span class="p">$</span>
-          <span class="cmd">curl -fsSL https://mnemosyne-systems.github.io/orangu/install.sh | sh</span>
-          <button class="copy" onclick="navigator.clipboard.writeText('curl -fsSL https://mnemosyne-systems.github.io/orangu/install.sh | sh');this.textContent='Copied';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
-        </div>
-
-        <div class="feature-actions">
-          <a class="btn btn-orangu" href="orangu/doc/getting-started.html">Get started</a>
-          <a class="btn btn-orangu" href="orangu/features.html">Features</a>
-          <a class="btn btn-orangu" href="https://github.com/mnemosyne-systems/orangu" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-orangu-ghost" href="https://github.com/mnemosyne-systems/orangu/releases/latest/download/orangu-en.pdf" target="_blank" rel="noopener">Manual (PDF)</a>
-          <a class="btn btn-orangu-ghost" href="https://github.com/mnemosyne-systems/orangu/releases/latest/download/orangu-cheatsheet-en.pdf" target="_blank" rel="noopener">Cheat sheet (PDF)</a>
-        </div>
-      </div>
-
-      <div class="feature-right">
         <ul class="flist">
           <li>
             <h4>Complete privacy</h4>
@@ -289,6 +282,20 @@
             <p>Written in Rust for fast startup. Workspace-aware tools, agent skills, and multi-project tabs.</p>
           </li>
         </ul>
+
+        <div class="install">
+          <span class="p">$</span>
+          <span class="cmd">curl -fsSL https://mnemosyne-systems.github.io/orangu/install.sh | sh</span>
+          <button class="copy" onclick="navigator.clipboard.writeText('curl -fsSL https://mnemosyne-systems.github.io/orangu/install.sh | sh');this.textContent='Copied';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        </div>
+
+        <div class="feature-actions">
+          <a class="btn btn-orangu" href="orangu/doc/getting-started.html">Get started</a>
+          <a class="btn btn-orangu" href="orangu/features.html">Features</a>
+          <a class="btn btn-orangu" href="https://github.com/mnemosyne-systems/orangu" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-orangu-ghost" href="https://github.com/mnemosyne-systems/orangu/releases/latest/download/orangu-en.pdf" target="_blank" rel="noopener">Manual (PDF)</a>
+          <a class="btn btn-orangu-ghost" href="https://github.com/mnemosyne-systems/orangu/releases/latest/download/orangu-cheatsheet-en.pdf" target="_blank" rel="noopener">Cheat sheet (PDF)</a>
+        </div>
       </div>
     </div>
 
@@ -301,20 +308,6 @@
           A modern, open source support ticket system that keeps the whole case — status, ownership, conversation, attachments, and product context — on one record. Five roles share one model, each with a focused screen, built on Quarkus, PostgreSQL, and React.
         </p>
 
-        <div class="install">
-          <span class="p">$</span>
-          <span class="cmd">git clone https://github.com/mnemosyne-systems/billetsys.git &amp;&amp; cd billetsys &amp;&amp; make</span>
-          <button class="copy" onclick="navigator.clipboard.writeText('git clone https://github.com/mnemosyne-systems/billetsys.git && cd billetsys && make');this.textContent='Copied';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
-        </div>
-
-        <div class="feature-actions">
-          <a class="btn btn-billetsys" href="billetsys/doc/getting-started.html">Get started</a>
-          <a class="btn btn-billetsys" href="billetsys/features.html">Features</a>
-          <a class="btn btn-billetsys" href="https://github.com/mnemosyne-systems/billetsys" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-
-      <div class="feature-right">
         <ul class="flist">
           <li>
             <h4>Built around roles</h4>
@@ -333,6 +326,18 @@
             <p>A searchable article base, reports on workload and response times, CSV import, and PDF export.</p>
           </li>
         </ul>
+
+        <div class="install">
+          <span class="p">$</span>
+          <span class="cmd">git clone https://github.com/mnemosyne-systems/billetsys.git &amp;&amp; cd billetsys &amp;&amp; make</span>
+          <button class="copy" onclick="navigator.clipboard.writeText('git clone https://github.com/mnemosyne-systems/billetsys.git && cd billetsys && make');this.textContent='Copied';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+        </div>
+
+        <div class="feature-actions">
+          <a class="btn btn-billetsys" href="billetsys/doc/getting-started.html">Get started</a>
+          <a class="btn btn-billetsys" href="billetsys/features.html">Features</a>
+          <a class="btn btn-billetsys" href="https://github.com/mnemosyne-systems/billetsys" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
     </div>
   </div>
